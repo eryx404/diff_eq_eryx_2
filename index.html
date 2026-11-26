@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дифференциалдық теңдеулер — Quizizz (101–200)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- LOBBY SCREEN -->
+  <main id="screen-lobby" class="screen active">
+    <header class="lobby-header">
+      <div class="brand-badge">⚡ QUIZIZZ EXAM TRAINER</div>
+      <h1>Дифференциалдық теңдеулер</h1>
+      <p class="subtitle">Емтиханға дайындық • 101–200 сұрақ (50 + 50 бөлінген)</p>
+    </header>
+
+    <section class="sets-grid">
+      <article class="set-card card-part1" onclick="startQuiz('part1')">
+        <div class="set-top">
+          <span class="set-pill">1-БӨЛІМ</span>
+          <span class="best-badge" id="best-part1">Нәтиже жоқ</span>
+        </div>
+        <h2>101 – 150 сұрақтар</h2>
+        <p>Коши есебі, дербес шешімдер, 2-ші және 3-ші ретті қарапайым дифференциалдық теңдеулер.</p>
+        <div class="set-footer">
+          <span class="q-count">50 сұрақ</span>
+          <span class="play-btn">Бастау →</span>
+        </div>
+      </article>
+
+      <article class="set-card card-part2" onclick="startQuiz('part2')">
+        <div class="set-top">
+          <span class="set-pill">2-БӨЛІМ</span>
+          <span class="best-badge" id="best-part2">Нәтиже жоқ</span>
+        </div>
+        <h2>151 – 200 сұрақтар</h2>
+        <p>2-ші ретті теңдеулер, 1-ші ретті сызықтық және Бернулли теңдеулерінің жалпы шешімдері.</p>
+        <div class="set-footer">
+          <span class="q-count">50 сұрақ</span>
+          <span class="play-btn">Бастау →</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="extra-modes">
+      <button class="mode-btn mode-all" onclick="startQuiz('all')">
+        <span class="mode-icon">🚀</span>
+        <div class="mode-info">
+          <strong>Барлық 100 сұрақ (Марафон)</strong>
+          <small id="best-all">101 – 200 сұрақ бірге</small>
+        </div>
+      </button>
+
+      <button class="mode-btn mode-mistakes" id="btn-mistakes" onclick="startQuiz('mistakes')">
+        <span class="mode-icon">🎯</span>
+        <div class="mode-info">
+          <strong>Қателермен жұмыс</strong>
+          <small id="mistakes-count">Қате сұрақтар: 0</small>
+        </div>
+      </button>
+
+      <button class="mode-btn mode-study" onclick="openStudyMode()">
+        <span class="mode-icon">📖</span>
+        <div class="mode-info">
+          <strong>Оқу режимі (Дайын жауаптар)</strong>
+          <small>101–200 сұрақтар мен дұрыс жауаптар</small>
+        </div>
+      </button>
+    </section>
+
+    <section class="settings-bar">
+      <label class="toggle-item">
+        <input type="checkbox" id="opt-shuffle-q" checked />
+        <span class="toggle-slider"></span>
+        <span>Сұрақтарды араластыру</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="opt-shuffle-a" checked />
+        <span class="toggle-slider"></span>
+        <span>Варианттарды араластыру</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="opt-timer" />
+        <span class="toggle-slider"></span>
+        <span>Таймер (30 сек)</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="opt-sound" checked />
+        <span class="toggle-slider"></span>
+        <span>Дыбыс</span>
+      </label>
+      <label class="toggle-item">
+        <input type="checkbox" id="opt-autonext" />
+        <span class="toggle-slider"></span>
+        <span>Авто-келесі</span>
+      </label>
+    </section>
+  </main>
+
+  <!-- QUIZ SCREEN -->
+  <main id="screen-quiz" class="screen">
+    <div class="quiz-topbar">
+      <button class="icon-btn" onclick="confirmExit()" title="Шығу">✕</button>
+      <div class="hud-chips">
+        <div class="chip chip-progress"><span id="hud-counter">1 / 50</span></div>
+        <div class="chip chip-id" id="hud-orig-id">№ 101</div>
+        <div class="chip chip-streak" id="hud-streak">🔥 0</div>
+        <div class="chip chip-score" id="hud-score">0 ұпай</div>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="timer-track hidden" id="timer-track">
+      <div class="timer-fill" id="timer-fill"></div>
+    </div>
+
+    <div class="quiz-body">
+      <div class="question-card">
+        <div class="question-meta">
+          <span id="q-part-label">1-БӨЛІМ (101–150)</span>
+          <span id="q-timer-text" class="hidden">30s</span>
+        </div>
+        <div class="question-text" id="question-text"></div>
+      </div>
+
+      <div class="options-grid" id="options-grid"></div>
+
+      <div class="feedback-bar hidden" id="feedback-bar">
+        <div class="feedback-msg" id="feedback-msg"></div>
+        <button class="next-btn" id="btn-next" onclick="nextQuestion()">Келесі сұрақ →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RESULT SCREEN -->
+  <main id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-emoji" id="result-emoji">🏆</div>
+      <h1 id="result-title">Тамаша нәтиже!</h1>
+      <p class="result-sub" id="result-sub">1-бөлім (101–150 сұрақтар)</p>
+
+      <div class="accuracy-ring">
+        <div class="accuracy-value" id="res-accuracy">0%</div>
+        <div class="accuracy-label">Дәлдік</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box stat-correct">
+          <strong id="res-correct">0</strong>
+          <span>Дұрыс</span>
+        </div>
+        <div class="stat-box stat-wrong">
+          <strong id="res-wrong">0</strong>
+          <span>Қате</span>
+        </div>
+        <div class="stat-box stat-score">
+          <strong id="res-score">0</strong>
+          <span>Ұпай</span>
+        </div>
+        <div class="stat-box stat-streak">
+          <strong id="res-streak">0</strong>
+          <span>Макс. серия</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="action-btn btn-retry-wrong hidden" id="btn-retry-wrong" onclick="retrySessionMistakes()">🎯 Қателерді қайталау</button>
+        <button class="action-btn btn-primary" onclick="restartCurrentMode()">🔄 Қайта тапсыру</button>
+        <button class="action-btn btn-secondary" onclick="goHome()">🏠 Басты бет</button>
+      </div>
+    </div>
+
+    <section class="review-section">
+      <div class="review-header">
+        <h3>Сұрақтарды талдау</h3>
+        <div class="review-filters">
+          <button class="filter-chip active" onclick="filterReview('all', this)">Барлығы</button>
+          <button class="filter-chip" onclick="filterReview('wrong', this)">Тек қателер</button>
+          <button class="filter-chip" onclick="filterReview('correct', this)">Тек дұрыстар</button>
+        </div>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <!-- STUDY SCREEN -->
+  <main id="screen-study" class="screen">
+    <div class="study-header">
+      <button class="icon-btn" onclick="goHome()">←</button>
+      <h2>Оқу режимі (101–200)</h2>
+      <div class="study-tabs">
+        <button class="tab-btn active" onclick="setStudyPart('part1', this)">101–150</button>
+        <button class="tab-btn" onclick="setStudyPart('part2', this)">151–200</button>
+        <button class="tab-btn" onclick="setStudyPart('all', this)">Барлығы</button>
+      </div>
+    </div>
+    <div class="study-search-wrap">
+      <input type="text" id="study-search" placeholder="Сұрақ нөмірі немесе мәтіні бойынша іздеу..." oninput="renderStudyList()" />
+    </div>
+    <div id="study-list" class="study-list"></div>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
